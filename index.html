@@ -3,249 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d15">
-<title>MOY OS Companion</title>
+<meta name="theme-color" content="#080d13">
+<title>MOY OS</title>
 <style>
-:root{color-scheme:dark;--bg:#080d15;--panel:#101a27;--panel2:#152334;--line:#26384d;--muted:#91a4ba;--text:#edf5ff;--cyan:#62e4ed;--blue:#79a8ff;--green:#62e6a4;--danger:#ff8793}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 85% -8%,#173d50 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}
-main{max-width:650px;margin:auto;padding:20px 16px 44px}
-header{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 26px}
-.brand{font-size:12px;font-weight:850;letter-spacing:.2em;color:var(--cyan)}
-.version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 10px}
-h1{font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.045em;margin:0}
-.subtitle{color:var(--muted);margin:9px 0 22px}
-.card{background:linear-gradient(145deg,rgba(21,35,51,.97),rgba(13,21,32,.98));border:1px solid var(--line);border-radius:22px;padding:17px;margin:13px 0;box-shadow:0 14px 38px #0003}
-.hero{display:flex;gap:16px;align-items:center}
-.watch{width:112px;height:112px;flex:none;border:7px solid #344a61;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#174b62,#07111c 70%);box-shadow:inset 0 0 0 2px #0c1a28,0 8px 24px #0007}
-.clock{text-align:center;font-size:24px;font-weight:750;letter-spacing:-1px}
-.clock small{display:block;font-size:9px;letter-spacing:2px;color:var(--cyan)}
-.eyebrow,.muted{color:var(--muted)}
-.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.device{font-size:18px;font-weight:750;margin:4px 0}
-.muted{font-size:13px}
-.status{display:inline-block;width:8px;height:8px;border-radius:50%;background:#77879a;margin-right:7px}
-.status.on{background:var(--green);box-shadow:0 0 10px var(--green)}
-button{border:0;border-radius:13px;padding:13px 15px;font-weight:750;cursor:pointer}
-.primary{width:100%;margin-top:17px;color:#07121d;background:linear-gradient(100deg,#55dce6,#82aaff)}
-.secondary{color:var(--text);background:#1b2a3b;border:1px solid var(--line)}
-button:disabled{opacity:.55;cursor:wait}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
-.metric span{font-size:12px;color:var(--muted)}
-.metric strong{display:block;font-size:19px;margin-top:5px;overflow-wrap:anywhere}
-.section{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 10px}
-.section h2{font-size:16px;margin:0}
-.tag{font-size:10px;letter-spacing:.08em;color:var(--cyan);background:#12313b;padding:6px 9px;border-radius:99px}
-.tabs{display:flex;gap:7px;margin:18px 0 12px}
-.tab{flex:1;padding:10px 6px;text-align:center;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;cursor:pointer}
-.tab.active{color:var(--cyan);border-color:#39727c;background:#102630}
-.panel{display:none}.panel.active{display:block}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #26384d}
-.row:last-child{border:0}
-.row b{font-size:13px}.row small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-.value{font-size:12px;color:#dceaff;text-align:right;overflow-wrap:anywhere}
-.note{border:1px solid #66552f;background:#211e15;color:#e8d8ad;border-radius:13px;padding:12px;font-size:12px;margin-top:13px}
-.good{border-color:#285b50;background:#10231f;color:#a9e9d0}
-label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
-input[type=color],select{width:100%;height:43px;border:1px solid var(--line);border-radius:11px;background:#0c1520;color:var(--text);padding:7px}
-input[type=range]{width:100%;accent-color:var(--cyan)}
-.studio{display:grid;grid-template-columns:155px 1fr;gap:16px;align-items:center}
-.face{width:150px;height:150px;border:8px solid #40556c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#173d56,#070e18 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #0c1a28,0 12px 28px #0007}
-.face-time{font-size:32px;font-weight:800;letter-spacing:-2px;line-height:1}
-.face-date{font-size:9px;color:var(--cyan);letter-spacing:1.5px;margin-top:8px}
-.face-caption{font-size:8px;color:#a8b8ca;margin-top:7px;letter-spacing:1px}
-.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}
-.log{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:12px;line-height:1.5}
-footer{text-align:center;color:#71849a;font-size:11px;margin:25px 0 5px}
-@media(max-width:420px){.studio{grid-template-columns:125px 1fr;gap:12px}.face{width:122px;height:122px}.face-time{font-size:27px}.hero{gap:12px}.watch{width:96px;height:96px}}
+:root{--bg:#080d13;--panel:#101923;--panel2:#0c141d;--line:#1d2b38;--text:#edf6fb;--muted:#8295a4;--cyan:#67e8f9;--blue:#6d9eff;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#123044 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:22px 17px 42px}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 28px}.brand{font-size:19px;font-weight:750;letter-spacing:.16em}.brand span{color:var(--cyan)}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+h1{font-size:29px;letter-spacing:-.04em;line-height:1.1;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 23px}.card{background:linear-gradient(145deg,rgba(18,30,42,.96),rgba(11,19,28,.96));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:13px 0;box-shadow:0 12px 35px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:650}.device{font-size:19px;font-weight:650;margin-top:4px}.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;background:#647787;border-radius:50%}.dot.on{background:#66e6b2;box-shadow:0 0 12px #66e6b2}
+button{border:0;border-radius:13px;padding:12px 16px;background:var(--cyan);color:#061117;font-weight:750;font-size:13px;cursor:pointer}button.secondary{background:#172633;color:#d9edf7;border:1px solid #2b4050}button:disabled{opacity:.5;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:20px;margin-top:5px}.stat small{color:var(--muted);font-size:11px}
+.section-title{font-size:16px;font-weight:700;margin:24px 2px 10px}.tabs{display:flex;gap:7px;background:#0b131b;border:1px solid var(--line);padding:5px;border-radius:15px;margin:20px 0}.tab{flex:1;background:transparent;color:var(--muted);padding:10px 5px}.tab.active{background:#172633;color:var(--cyan);border:1px solid #294354}
+.preview{display:flex;justify-content:center;padding:17px 0 8px}.watch{width:190px;height:230px;border:8px solid #263541;border-radius:42px;background:radial-gradient(circle at 50% 25%,#14384b,#07111a 65%);box-shadow:0 0 0 2px #0b1219,0 18px 45px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.time{font-size:43px;font-weight:300;letter-spacing:-.06em}.date{font-size:11px;color:#9db6c5;margin-top:2px}.watchline{width:75%;height:1px;background:#2a5263;margin:15px 0}.watchmeta{font-size:12px;color:#b6d4df}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px;border:1px solid var(--line);border-radius:15px;background:#0c151e}.tile strong{display:block;margin:6px 0 2px}.tile small{color:var(--muted)}.log{font:12px/1.6 ui-monospace,monospace;color:#9eb4c1;white-space:pre-wrap;max-height:150px;overflow:auto;background:#070d12;padding:12px;border-radius:12px;margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.55}.hide{display:none}.field{display:flex;gap:10px;align-items:center;margin:10px 0;color:var(--muted);font-size:13px}.field input{accent-color:var(--cyan)}footer{text-align:center;color:#526675;font-size:11px;margin-top:28px}
+@media(min-width:620px){.wrap{padding:32px 24px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}.hero .card{margin:0}.stats{gap:12px}}
 </style>
 </head>
 <body>
-<main>
-<header><div class="brand">MOY / OS COMPANION</div><div class="version">BETA · 0.2</div></header>
-<h1>Your watch.<br>A cleaner experience.</h1>
-<p class="subtitle">A community companion for the Fire-Boltt BSW042.</p>
-
-<section class="card">
-  <div class="hero">
-    <div class="watch"><div class="clock" id="clock">--:--<small>MOY OS</small></div></div>
-    <div>
-      <div class="eyebrow">Target device</div>
-      <div class="device">Fire-Boltt BSW042</div>
-      <div class="muted" id="connection"><i class="status"></i>Not connected</div>
-      <div class="muted" style="margin-top:5px">MoYoung V2 · Da Fit platform</div>
-    </div>
+<main class="wrap">
+<header class="top"><div class="brand">MOY<span>.</span>OS</div><div class="version">CONCEPT · 0.4</div></header>
+<section class="hero">
+ <div><h1>Your watch.<br>Reimagined.</h1><p class="sub">A quieter, cleaner companion experience.</p>
+  <div class="card">
+   <div class="row"><div><div class="label">Device</div><div class="device" id="deviceName">No watch connected</div><div class="status"><i class="dot" id="dot"></i><span id="status">Disconnected</span></div></div><button id="connect">Connect</button></div>
+   <div class="stats"><div class="stat"><small>Battery</small><b id="battery">—</b></div><div class="stat"><small>Firmware</small><b id="firmware" style="font-size:14px">—</b></div><div class="stat"><small>Signal</small><b id="signal" style="font-size:14px">—</b></div></div>
+   <p class="note">Bluetooth access is read-only. Your watch may not expose battery or firmware details to the browser.</p>
   </div>
-  <button class="primary" id="connect">Connect to watch</button>
+ </div>
+ <div class="card">
+  <div class="row"><div class="label">Watch face preview</div><span class="status">MOY design</span></div>
+  <div class="preview"><div class="watch"><div class="time" id="clock">09:41</div><div class="date" id="date">MON · 07 DEC</div><div class="watchline"></div><div class="watchmeta">◦  8,420 steps</div><div class="watchmeta">♡  72 bpm</div></div></div>
+ </div>
 </section>
-
-<div class="grid">
-  <div class="metric"><span>Battery</span><strong id="battery">—</strong></div>
-  <div class="metric"><span>Firmware</span><strong id="firmware">—</strong></div>
-  <div class="metric"><span>Manufacturer</span><strong id="manufacturer">—</strong></div>
-  <div class="metric"><span>Hardware revision</span><strong id="hardware">—</strong></div>
-</div>
-
-<div class="tabs" role="tablist" aria-label="Companion sections">
-  <button class="tab active" data-tab="overview">Overview</button>
-  <button class="tab" data-tab="studio">Face studio</button>
-  <button class="tab" data-tab="settings">Settings</button>
-</div>
-
-<section class="panel active" id="overview">
-  <div class="section"><h2>Bluetooth services</h2><span class="tag">READ ONLY</span></div>
-  <section class="card" id="services">
-    <div class="row"><div><b>Bluetooth LE</b><small>Connection state</small></div><div class="value" id="ble">Not scanned</div></div>
-    <div class="row"><div><b>Device Information</b><small>Manufacturer and revisions</small></div><div class="value">0x180A</div></div>
-    <div class="row"><div><b>Battery Service</b><small>Battery level</small></div><div class="value">0x180F</div></div>
-    <div class="row"><div><b>MoYoung services</b><small>Discovery only</small></div><div class="value">Vendor-specific</div></div>
-  </section>
-  <div class="section"><h2>Connection log</h2><span class="tag">LOCAL</span></div>
-  <section class="card"><div class="log" id="log">Ready. Connect to the watch to read supported standard Bluetooth information.</div></section>
-  <div class="note">This version only reads standard Bluetooth information and discovers services. It does not send commands, change firmware, or modify watch settings.</div>
+<div class="tabs"><button class="tab active" data-tab="home">Overview</button><button class="tab" data-tab="watch">Watch UI</button><button class="tab" data-tab="about">About</button></div>
+<section id="home">
+ <div class="section-title">Quick controls</div><div class="grid">
+  <div class="tile">◷<strong>Watch face</strong><small>Preview the minimal layout</small></div>
+  <div class="tile">⌁<strong>Connection</strong><small id="connectionHint">Waiting for device</small></div>
+  <div class="tile">⌖<strong>Activity</strong><small>Design preview only</small></div>
+  <div class="tile">⚙<strong>Settings</strong><small>Companion preferences</small></div>
+ </div>
+ <div class="section-title">Bluetooth diagnostics</div>
+ <div class="card"><div class="row"><div><strong>Device information</strong><div class="note">Standard Bluetooth characteristics, when available</div></div><button class="secondary" id="refresh" disabled>Refresh</button></div><div class="log" id="log">No device connected.</div></div>
 </section>
-
-<section class="panel" id="studio">
-  <div class="section"><h2>Watch-face studio</h2><span class="tag">LOCAL PREVIEW</span></div>
-  <section class="card">
-    <div class="studio">
-      <div class="face" id="facePreview"><div class="face-time" id="faceTime">12:45</div><div class="face-date" id="faceDate">MON · 07 DEC</div><div class="face-caption" id="faceLabel">MOY OS</div></div>
-      <div>
-        <div class="eyebrow">Live preview</div>
-        <p class="muted">Customize a concept face and export it as an image. This does not install it on the watch.</p>
-      </div>
-    </div>
-    <label for="accent">Accent colour</label><input id="accent" type="color" value="#62e4ed">
-    <label for="background">Face background</label><input id="background" type="color" value="#07111c">
-    <label for="faceText">Face label</label><input id="faceText" maxlength="12" value="MOY OS" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0c1520;color:var(--text)">
-    <div class="actions"><button class="secondary" id="resetFace">Reset</button><button class="primary" id="exportFace" style="margin:0">Export PNG</button></div>
-    <div class="note">Export creates a preview image for your phone. Actual BSW042 watch-face installation needs a verified MoYoung-compatible file format and transfer protocol.</div>
-  </section>
+<section id="watch" class="hide">
+ <div class="section-title">On-watch interface concept</div><div class="card"><div class="preview"><div class="watch"><div class="label">MOY OS</div><div class="time" id="simClock">09:41</div><div class="date">MON · 07 DEC</div><div class="watchline"></div><div class="watchmeta">Today</div><div class="watchmeta">Steps · Heart · Sleep</div></div></div><p class="note">This is a visual simulator, not software installed on the watch. Actual watch-face transfer and firmware support are not confirmed for the BSW042.</p></div>
 </section>
-
-<section class="panel" id="settings">
-  <div class="section"><h2>Appearance</h2><span class="tag">LOCAL</span></div>
-  <section class="card">
-    <label for="density">Dashboard spacing</label>
-    <select id="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
-    <label for="accentSetting">Interface accent</label>
-    <select id="accentSetting"><option value="cyan">Icy blue</option><option value="violet">Soft violet</option><option value="green">Mint green</option></select>
-    <div class="row"><div><b>Bluetooth access</b><small>Only requested when you press Connect</small></div><div class="value">ON DEMAND</div></div>
-    <div class="row"><div><b>Watch control commands</b><small>Not enabled in this build</small></div><div class="value">DISABLED</div></div>
-    <button class="secondary" id="disconnect" style="width:100%;margin-top:14px">Disconnect device</button>
-  </section>
-  <div class="note good">Your watch remains under the control of its normal companion app. Keep Da Fit disconnected while testing a separate BLE connection.</div>
+<section id="about" class="hide">
+ <div class="section-title">Project status</div><div class="card"><strong>MOY OS 0.4</strong><p class="note">A minimal companion UI and watch-side concept for the Fire-Boltt BSW042 (MoYoung V2 / Da Fit family, as reported). This prototype does not replace the watch firmware.</p><div class="field"><input type="checkbox" checked disabled> Minimal AMOLED visual system</div><div class="field"><input type="checkbox" checked disabled> Read-only Bluetooth discovery</div><div class="field"><input type="checkbox" checked disabled> Watch UI simulator</div><div class="field"><input type="checkbox" disabled> Verified watch-face installation</div><div class="field"><input type="checkbox" disabled> Firmware replacement</div></div>
 </section>
-
-<footer>MOY OS Companion · Independent community project · Not affiliated with Fire-Boltt or MoYoung</footer>
+<footer>MOY OS · Built carefully, one layer at a time</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let activeDevice=null;
-const chars={
- manufacturer:'00002a29-0000-1000-8000-00805f9b34fb',
- hardware:'00002a27-0000-1000-8000-00805f9b34fb',
- firmware:'00002a26-0000-1000-8000-00805f9b34fb'
-};
-function tick(){
- const d=new Date();
- $('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
- $('faceTime').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
- $('faceDate').textContent=d.toLocaleDateString([],{weekday:'short',day:'2-digit',month:'short'}).toUpperCase().replace(',',' ·');
-}
-tick();setInterval(tick,1000);
-function log(s){$('log').textContent=s;}
-async function readText(service,uuid){
- try{const c=await service.getCharacteristic(uuid);const v=await c.readValue();return new TextDecoder().decode(v).replace(/\0/g,'').trim()||'—';}
- catch(e){return 'Unavailable';}
-}
-function setConnected(name){
- $('connection').innerHTML='<i class="status on"></i>Connected · '+name;
- $('ble').textContent='Connected';
- $('connect').textContent='Disconnect';
-}
-function setDisconnected(){
- $('connection').innerHTML='<i class="status"></i>Not connected';
- $('ble').textContent='Disconnected';
- $('connect').textContent='Connect to watch';
- activeDevice=null;
-}
-function disconnect(){
- if(activeDevice?.gatt?.connected) activeDevice.gatt.disconnect();
- else setDisconnected();
-}
-$('connect').addEventListener('click',async()=>{
- if(activeDevice?.gatt?.connected){disconnect();return;}
- if(!navigator.bluetooth){log('Web Bluetooth is unavailable here. Open this page in a compatible Chromium browser over HTTPS.');return;}
- $('connect').disabled=true;$('connect').textContent='Choose device…';
- try{
-  const device=await navigator.bluetooth.requestDevice({
-   filters:[{namePrefix:'FB BSW'},{namePrefix:'BSW042'},{namePrefix:'MOYOUNG'}],
-   optionalServices:[0x180a,0x180f,0xfee1,0xfeea,0xfee7]
-  });
-  activeDevice=device;
-  const server=await device.gatt.connect();
-  setConnected(device.name||'Fire-Boltt watch');
-  const services=await server.getPrimaryServices();
-  $('services').innerHTML='';
-  services.forEach(s=>{
-   const row=document.createElement('div');row.className='row';
-   const left=document.createElement('div');const b=document.createElement('b');b.textContent='GATT service';
-   const small=document.createElement('small');small.textContent='Primary service';left.append(b,small);
-   const val=document.createElement('div');val.className='value';val.textContent=s.uuid;
-   row.append(left,val);$('services').append(row);
-  });
-  try{
-   const dis=await server.getPrimaryService(0x180a);
-   $('manufacturer').textContent=await readText(dis,chars.manufacturer);
-   $('hardware').textContent=await readText(dis,chars.hardware);
-   $('firmware').textContent=await readText(dis,chars.firmware);
-  }catch(e){log('Connected. Device Information service was not readable: '+e.message);}
-  try{
-   const batteryService=await server.getPrimaryService(0x180f);
-   const c=await batteryService.getCharacteristic(0x2a19);
-   const v=await c.readValue();$('battery').textContent=v.getUint8(0)+'%';
-  }catch(e){$('battery').textContent='Unavailable';}
-  log('Connected to '+(device.name||'the selected device')+'. Read-only scan complete. Found '+services.length+' primary services. No write commands were sent.');
-  device.addEventListener('gattserverdisconnected',()=>{setDisconnected();log('Device disconnected.');});
- }catch(e){log('Connection not completed: '+e.message);if(!activeDevice?.gatt?.connected)setDisconnected();}
- finally{$('connect').disabled=false;}
-});
-$('disconnect').addEventListener('click',disconnect);
-document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
- document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab));
- document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab.dataset.tab));
-}));
-function updateFace(){
- const accent=$('accent').value,bg=$('background').value;
- $('facePreview').style.background=`radial-gradient(circle at 35% 25%, ${accent}35, ${bg} 72%)`;
- $('facePreview').style.borderColor=accent;
- $('faceDate').style.color=accent;
- $('faceLabel').textContent=$('faceText').value||'MOY OS';
-}
-['accent','background','faceText'].forEach(id=>$(id).addEventListener('input',updateFace));
-$('resetFace').addEventListener('click',()=>{
- $('accent').value='#62e4ed';$('background').value='#07111c';$('faceText').value='MOY OS';updateFace();
-});
-$('exportFace').addEventListener('click',()=>{
- const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
- const ctx=canvas.getContext('2d'),accent=$('accent').value,bg=$('background').value;
- const grad=ctx.createRadialGradient(180,130,20,256,256,260);grad.addColorStop(0,accent+'55');grad.addColorStop(1,bg);
- ctx.fillStyle=grad;ctx.fillRect(0,0,512,512);
- ctx.beginPath();ctx.arc(256,256,225,0,Math.PI*2);ctx.lineWidth=18;ctx.strokeStyle=accent;ctx.stroke();
- ctx.textAlign='center';ctx.fillStyle='#eef5ff';ctx.font='700 104px system-ui';ctx.fillText($('faceTime').textContent,256,270);
- ctx.fillStyle=accent;ctx.font='600 28px system-ui';ctx.fillText($('faceDate').textContent,256,325);
- ctx.fillStyle='#b8c8d9';ctx.font='600 22px system-ui';ctx.fillText(($('faceText').value||'MOY OS').toUpperCase(),256,370);
- const a=document.createElement('a');a.download='moy-os-watch-face-preview.png';a.href=canvas.toDataURL('image/png');a.click();
-});
-$('density').addEventListener('change',e=>{document.querySelectorAll('.card').forEach(c=>c.style.padding=e.target.value==='compact'?'12px':'17px');});
-$('accentSetting').addEventListener('change',e=>{
- const colors={cyan:'#62e4ed',violet:'#b6a0ff',green:'#70e6b0'};
- document.documentElement.style.setProperty('--cyan',colors[e.target.value]);
-});
-updateFace();
+function tick(){const d=new Date();const t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});$('clock').textContent=t;$('simClock').textContent=t;$('date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'}).toUpperCase().replace(',',' · ')}
+tick();setInterval(tick,10000);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','watch','about'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab))}));
+let device=null,server=null;
+function log(s){$('log').textContent=s}
+async function readChar(serviceId,charId,label){try{const service=await server.getPrimaryService(serviceId);const ch=await service.getCharacteristic(charId);const v=await ch.readValue();let out='';for(let i=0;i<v.byteLength;i++)out+=String.fromCharCode(v.getUint8(i));return label+': '+(out.replace(/[^\x20-\x7E]/g,'').trim()||'Available');}catch(e){return label+': Not exposed';}}
+async function connect(){if(!navigator.bluetooth){log('Web Bluetooth is not available in this browser. Try Chrome on Android over HTTPS.');return;}try{$('connect').disabled=true;$('status').textContent='Scanning…';device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['device_information','battery_service']});device.addEventListener('gattserverdisconnected',()=>{server=null;$('dot').classList.remove('on');$('status').textContent='Disconnected';$('connect').textContent='Connect';$('refresh').disabled=true;$('connectionHint').textContent='Disconnected';});server=await device.gatt.connect();$('deviceName').textContent=device.name||'Bluetooth device';$('dot').classList.add('on');$('status').textContent='Connected';$('connect').textContent='Disconnect';$('refresh').disabled=false;$('connectionHint').textContent='Connected';await refresh();}catch(e){$('status').textContent='Not connected';log(e.message||String(e));}finally{$('connect').disabled=false;}}
+async function refresh(){if(!server)return;const lines=[];try{const s=await server.getPrimaryService('battery_service');const c=await s.getCharacteristic('battery_level');const v=await c.readValue();$('battery').textContent=v.getUint8(0)+'%';}catch(e){$('battery').textContent='—';}for(const [sid,cid,label] of [['device_information','manufacturer_name_string','Maker'],['device_information','hardware_revision_string','Hardware'],['device_information','firmware_revision_string','Firmware']])lines.push(await readChar(sid,cid,label));const f=lines.find(x=>x.startsWith('Firmware:'));if(f&&!f.endsWith('Not exposed'))$('firmware').textContent=f.split(': ').slice(1).join(': ').slice(0,12);else $('firmware').textContent='—';try{const services=await server.getPrimaryServices();lines.push('Services found: '+services.length);lines.push(...services.map(s=>'• '+s.uuid));}catch(e){}log(lines.join('\n'));}
+$('connect').addEventListener('click',()=>{if(device?.gatt?.connected){device.gatt.disconnect();return;}connect();});$('refresh').addEventListener('click',refresh);
 </script>
-</body>
-</html>
+</body></html>

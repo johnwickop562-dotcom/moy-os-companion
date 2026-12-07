@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d13"><title>MOY OS · Face Studio</title>
+<meta name="theme-color" content="#080d13"><title>MOY OS · Protocol Lab</title>
 <style>
 :root{--bg:#080d13;--panel:#101923;--line:#223241;--text:#edf6fb;--muted:#8da0ae;--accent:#67e8f9;--radius:20px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#123044 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -14,7 +14,7 @@ button{border:0;border-radius:13px;padding:12px 15px;background:var(--accent);co
 @media(max-width:390px){.controls{grid-template-columns:1fr}.control.full{grid-column:auto}.time{font-size:42px}}
 </style></head>
 <body><main>
-<header class="top"><div class="brand">MOY<i>.</i>OS</div><div class="ver">FACE STUDIO · 0.5</div></header>
+<header class="top"><div class="brand">MOY<i>.</i>OS</div><div class="ver">PROTOCOL LAB · 0.6</div></header>
 <h1>Make it yours.</h1><p class="sub">Design a watch face, preview it, and save your favourites.</p>
 <section class="card"><div class="row"><div><div class="label">Connected device</div><div class="device" id="device">Not connected</div><div class="status"><span class="dot" id="dot"></span><span id="status">Connect to read device details</span></div></div><button id="connect">Connect</button></div><div class="note" style="margin-top:12px">Connection is used for standard read-only device information. Face transfer is not enabled until the BSW042 protocol is verified.</div></section>
 <nav class="tabs"><button class="active" data-page="studio">Face Studio</button><button data-page="saved">My Faces</button><button data-page="devicePage">Device</button></nav>
